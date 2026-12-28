@@ -1,0 +1,23 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Pipeline watermark and temporary files
+last_transaction_id.txt
+*.tmp
+*.log
+
+# Generated pipeline data - do not publish
+bronze/*.csv
+silver/*.csv
+gold/*.csv
