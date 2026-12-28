@@ -1,156 +1,200 @@
-
-
 # Banking Data Engineering Pipeline
-
-
 
 An end-to-end data engineering project built with Python and PostgreSQL to process banking transactions through a Bronze, Silver, and Gold architecture.
 
-
-
 ## Project Overview
 
+This project simulates a banking transaction data pipeline. It extracts transaction records incrementally from a PostgreSQL OLTP database, validates and transforms data, generates analytics-ready datasets, and monitors pipeline execution.
 
-
-This project simulates a banking transaction data pipeline. It extracts transaction records incrementally, validates and transforms data, generates analytics, and monitors pipeline execution.
-
-
+The goal is to demonstrate practical data engineering concepts through a real-world-inspired banking use case.
 
 ## Architecture
 
-
-
-PostgreSQL OLTP → Python Extraction → Bronze → Silver → Gold → Data Quality Checks
-
-
+```mermaid
+flowchart TD
+    A["PostgreSQL Banking OLTP"] --> B["Python Incremental Extraction"]
+    B --> C["Bronze Layer<br/>Raw Transactions"]
+    C --> D["Silver Layer<br/>Clean & Validate"]
+    D --> E["Gold Layer<br/>Daily Analytics"]
+    D --> F["Quarantine<br/>Rejected Records"]
+    E --> G["Data Quality Checks"]
+    G --> H["Pipeline Run Log<br/>PostgreSQL"]
+```
 
 ## Technology Stack
 
+- Python
+- PostgreSQL
+- SQL
+- Psycopg
+- Python-dotenv
+- CSV-based data processing
+- Git and GitHub
 
+## Key Features
 
-\- Python
+### 1. Incremental Data Extraction
+- Extracts only new transactions using a transaction ID watermark.
+- Tracks the last successfully processed transaction ID.
+- Skips duplicate records already present in Bronze.
 
-\- PostgreSQL
+### 2. Bronze Layer
+- Stores raw transaction records extracted from PostgreSQL.
+- Preserves source data for downstream processing.
 
-\- SQL
+### 3. Silver Layer
+- Validates transaction amounts.
+- Checks transaction status.
+- Detects invalid sender and receiver combinations.
+- Validates required fields.
+- Separates rejected records into a quarantine dataset.
 
-\- Psycopg
+### 4. Gold Layer
+- Generates daily transaction analytics.
+- Produces analytics-ready summary data.
 
-\- Python CSV Module
+### 5. Data Quality Checks
+The pipeline performs six checks:
 
-\- python-dotenv
+- Record count validation.
+- Duplicate transaction ID detection.
+- Positive transaction amount validation.
+- Transaction status validation.
+- Required field validation.
+- Gold and Silver amount reconciliation.
 
-\- Git and GitHub
+### 6. Pipeline Monitoring
+- Executes pipeline steps in sequence.
+- Detects failed pipeline steps.
+- Records execution status in PostgreSQL.
+- Tracks Bronze, Silver, and rejected record counts.
+- Stores pipeline error messages.
 
+## Project Structure
 
-
-## Pipeline Workflow
-
-
-
-1\. **Incremental Extraction:** Extracts new transactions using a transaction ID watermark.
-
-2\. **Bronze Layer:** Stores raw transaction records.
-
-3\. **Silver Layer:** Validates records and separates rejected records.
-
-4\. **Gold Layer:** Generates daily transaction analytics.
-
-5\. **Data Quality:** Runs six validation and reconciliation checks.
-
-6\. **Pipeline Logging:** Stores execution status, record counts, and error messages in PostgreSQL.
-
-
-
-## Reliability Features
-
-
-
-\- Incremental data extraction
-
-\- Duplicate record handling
-
-\- Data validation and quarantine
-
-\- Pipeline execution logging
-
-\- Failure detection
-
-\- Failure recovery testing
-
-
-
-## Data Quality Results
-
-
-
-Six data quality checks passed during project testing.
-
-
-
-## Run Locally
-
-
-
-### Install dependencies
-
-
-
-```bash
-
-pip install psycopg\[binary] python-dotenv
-
+```text
+banking_data_pipeline/
+│
+├── bronze/
+│   └── raw_transactions.csv
+│
+├── silver/
+│   ├── clean_transactions.csv
+│   └── quarantine_transactions.csv
+│
+├── gold/
+│   └── daily_transaction_summary.csv
+│
+├── db_config.py
+├── test_connection.py
+├── extract_transactions.py
+├── incremental_extract.py
+├── silver_transform.py
+├── gold_analytics.py
+├── data_quality_check.py
+├── run_pipeline.py
+│
+├── last_transaction_id.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
+## Setup and Installation
 
-
-### Configure environment
-
-
-
-Create a `.env` file using `.env.example` as a reference. Add your local PostgreSQL credentials.
-
-
-
-### Run the pipeline
-
-
+### 1. Clone the Repository
 
 ```bash
-
-python run\_pipeline.py
-
+git clone https://github.com/abiribahullas7766/banking-data-pipeline.git
+cd banking-data-pipeline
 ```
 
+### 2. Install Dependencies
 
+```bash
+pip install "psycopg[binary]" python-dotenv
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+BANKING_DB_HOST=localhost
+BANKING_DB_PORT=5432
+BANKING_DB_NAME=banking_oltp
+BANKING_DB_USER=postgres
+BANKING_DB_PASSWORD=your_postgres_password
+```
+
+Never commit your actual `.env` file or database credentials to GitHub.
+
+### 4. Database Configuration
+
+Configure the PostgreSQL database and required project tables before running the pipeline.
+
+The Python scripts connect to the database using the configuration in `db_config.py`.
+
+## Running the Pipeline
+
+Run the complete pipeline:
+
+```bash
+python run_pipeline.py
+```
+
+The pipeline executes the following steps:
+
+1. Incremental transaction extraction.
+2. Silver layer transformation and validation.
+3. Gold analytics generation.
+4. Data quality checks.
+5. Pipeline execution logging.
+
+## Expected Output
+
+A successful execution should display:
+
+```text
+DATA QUALITY REPORT
+
+Record count: PASS
+Duplicate check: PASS
+Positive amount: PASS
+Transaction status: PASS
+Required fields: PASS
+Gold reconciliation: PASS
+
+Overall: PASS
+
+PIPELINE COMPLETED SUCCESSFULLY!
+```
+
+## Learning Outcomes
+
+This project demonstrates practical experience with:
+
+- PostgreSQL database connectivity.
+- Python-based ETL development.
+- Incremental data extraction.
+- Watermark-based processing.
+- Bronze, Silver, and Gold architecture.
+- Data validation and quarantine handling.
+- Analytics dataset generation.
+- Pipeline orchestration using Python.
+- Execution monitoring and error logging.
+- Git version control.
 
 ## Future Improvements
 
-
-
-\- Amazon S3 integration
-
-\- Apache Airflow orchestration
-
-\- Automated monitoring and alerting
-
-\- Improved checkpoint and recovery mechanisms
-
-
-
-## Security
-
-
-
-Database credentials and generated transaction CSV files are excluded from Git tracking. Never commit real credentials or sensitive banking data.
-
-
+- Implement automated pipeline scheduling with Apache Airflow.
+- Move raw and processed data to Amazon S3.
+- Add automated testing and CI/CD.
+- Improve failure recovery and checkpoint management.
+- Introduce cloud-based data processing.
 
 ## Author
 
+**Md Abiribah Ullas**
 
-
-Data Engineering Portfolio Project
-
-
-
+GitHub: [abiribahullas7766](https://github.com/abiribahullas7766)
