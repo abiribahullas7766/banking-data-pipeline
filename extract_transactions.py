@@ -1,8 +1,13 @@
-import os
-import csv
-import psycopg
 
-query = """
+import csv
+import os
+
+from db_config import get_db_connection
+
+
+OUTPUT_FILE = "bronze/raw_transactions.csv"
+
+QUERY = """
 SELECT
     transaction_id,
     from_account_id,
@@ -15,30 +20,35 @@ FROM transactions
 ORDER BY transaction_id;
 """
 
-with psycopg.connect(
-    host="localhost",
-    port=5432,
-    dbname="banking_oltp",
-    user="postgres",
-    password=os.environ["BANKING_DB_PASSWORD"]
-) as conn:
 
-    with conn.cursor() as cur:
-        cur.execute(query)
-        rows = cur.fetchall()
+def extract_transactions():
 
-        columns = [col.name for col in cur.description]
+    os.makedirs("bronze", exist_ok=True)
 
-        with open(
-            "raw_transactions.csv",
-            "w",
-            newline="",
-            encoding="utf-8"
-        ) as file:
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
 
-            writer = csv.writer(file)
-            writer.writerow(columns)
-            writer.writerows(rows)
+            cur.execute(QUERY)
 
-        print("Extracted records:", len(rows))
-        print("File created: raw_transactions.csv")
+            rows = cur.fetchall()
+            columns = [col.name for col in cur.description]
+
+    with open(
+        OUTPUT_FILE,
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        writer = csv.writer(file)
+
+        writer.writerow(columns)
+        writer.writerows(rows)
+
+    print("Full extraction completed!")
+    print("Records extracted:", len(rows))
+    print("Output file:", OUTPUT_FILE)
+
+
+if __name__ == "__main__":
+    extract_transactions()
