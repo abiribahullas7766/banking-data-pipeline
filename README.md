@@ -1,28 +1,30 @@
-\# Banking Data Engineering Pipeline
+
+
+# Banking Data Engineering Pipeline
 
 
 
-An end-to-end data engineering project that extracts banking transaction data from PostgreSQL, processes it using Python, and builds analytics-ready datasets using the Bronze, Silver, and Gold architecture.
+An end-to-end data engineering project built with Python and PostgreSQL to process banking transactions through a Bronze, Silver, and Gold architecture.
 
 
 
-\## Project Overview
+## Project Overview
 
 
 
-This project simulates a banking transaction data pipeline. It demonstrates how transactional data can be incrementally extracted, cleaned, validated, transformed, and monitored.
+This project simulates a banking transaction data pipeline. It extracts transaction records incrementally, validates and transforms data, generates analytics, and monitors pipeline execution.
 
 
 
-\## Architecture
+## Architecture
 
 
 
-\*\*PostgreSQL (Banking OLTP) → Python Extraction → Bronze → Silver → Gold → Data Quality Checks\*\*
+PostgreSQL OLTP → Python Extraction → Bronze → Silver → Gold → Data Quality Checks
 
 
 
-\## Technology Stack
+## Technology Stack
 
 
 
@@ -36,31 +38,31 @@ This project simulates a banking transaction data pipeline. It demonstrates how 
 
 \- Python CSV Module
 
-\- Git and GitHub
-
 \- python-dotenv
 
-
-
-\## Pipeline Workflow
-
-
-
-1\. \*\*Incremental Extraction:\*\* Extracts new transactions using a transaction ID watermark.
-
-2\. \*\*Bronze Layer:\*\* Stores raw transaction data.
-
-3\. \*\*Silver Layer:\*\* Validates transaction records and separates rejected records.
-
-4\. \*\*Gold Layer:\*\* Creates daily transaction analytics.
-
-5\. \*\*Data Quality:\*\* Checks record counts, duplicates, positive amounts, transaction status, required fields, and Gold reconciliation.
-
-6\. \*\*Pipeline Logging:\*\* Records execution status, record counts, and error messages in PostgreSQL.
+\- Git and GitHub
 
 
 
-\## Reliability Features
+## Pipeline Workflow
+
+
+
+1\. **Incremental Extraction:** Extracts new transactions using a transaction ID watermark.
+
+2\. **Bronze Layer:** Stores raw transaction records.
+
+3\. **Silver Layer:** Validates records and separates rejected records.
+
+4\. **Gold Layer:** Generates daily transaction analytics.
+
+5\. **Data Quality:** Runs six validation and reconciliation checks.
+
+6\. **Pipeline Logging:** Stores execution status, record counts, and error messages in PostgreSQL.
+
+
+
+## Reliability Features
 
 
 
@@ -74,15 +76,23 @@ This project simulates a banking transaction data pipeline. It demonstrates how 
 
 \- Failure detection
 
-\- Recovery testing
+\- Failure recovery testing
 
 
 
-\## Run Locally
+## Data Quality Results
 
 
 
-\### 1. Install dependencies
+Six data quality checks passed during project testing.
+
+
+
+## Run Locally
+
+
+
+### Install dependencies
 
 
 
@@ -94,15 +104,15 @@ pip install psycopg\[binary] python-dotenv
 
 
 
-\### 2. Configure environment variables
+### Configure environment
 
 
 
-Create a `.env` file using `.env.example` as a template.
+Create a `.env` file using `.env.example` as a reference. Add your local PostgreSQL credentials.
 
 
 
-\### 3. Run the pipeline
+### Run the pipeline
 
 
 
@@ -114,47 +124,33 @@ python run\_pipeline.py
 
 
 
-\## Data Quality Results
+## Future Improvements
 
 
 
-The pipeline has successfully passed six data quality checks during testing.
+\- Amazon S3 integration
+
+\- Apache Airflow orchestration
+
+\- Automated monitoring and alerting
+
+\- Improved checkpoint and recovery mechanisms
 
 
 
-\## Project Status
+## Security
 
 
 
-Core pipeline implementation, data quality validation, execution logging, and failure recovery testing completed.
+Database credentials and generated transaction CSV files are excluded from Git tracking. Never commit real credentials or sensitive banking data.
 
 
 
-\## Future Improvements
-
-
-
-\- Add automated pipeline scheduling with Apache Airflow.
-
-\- Move data storage from local CSV files to Amazon S3.
-
-\- Add automated monitoring and alerting.
-
-\- Improve pipeline recovery and checkpoint reliability.
-
-
-
-\## Security
-
-
-
-Database credentials and local transaction data are excluded from Git tracking. Never commit actual credentials or sensitive banking data.
-
-
-
-\## Author
+## Author
 
 
 
 Data Engineering Portfolio Project
+
+
 
